@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altın Günü - Birlikte Biriktir</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HERO / LANDING -->
+<nav class="navbar">
+    <div class="nav-brand" onclick="showPage('landing')">
+        <span class="gold-icon">&#9733;</span> Altın Günü
+    </div>
+    <div class="nav-links">
+        <a href="#" onclick="showPage('landing')">Ana Sayfa</a>
+        <a href="#" onclick="showPage('groups')">Gruplar</a>
+        <a href="#" onclick="showPage('create')">Grup Oluştur</a>
+    </div>
+    <div class="nav-user" id="navUser">
+        <button class="btn btn-outline" onclick="showModal('loginModal')">Giriş Yap</button>
+    </div>
+    <button class="mobile-menu" onclick="toggleMobileMenu()">&#9776;</button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+    <a href="#" onclick="showPage('landing'); toggleMobileMenu()">Ana Sayfa</a>
+    <a href="#" onclick="showPage('groups'); toggleMobileMenu()">Gruplar</a>
+    <a href="#" onclick="showPage('create'); toggleMobileMenu()">Grup Oluştur</a>
+</div>
+
+<!-- LANDING PAGE -->
+<section id="page-landing" class="page active">
+    <div class="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Altın Günü</h1>
+            <p class="hero-subtitle">Arkadaşlarınızla birlikte altın biriktirin, sırayla kazanın!</p>
+            <div class="hero-buttons">
+                <button class="btn btn-gold btn-lg" onclick="showPage('groups')">Gruplara Göz At</button>
+                <button class="btn btn-outline btn-lg" onclick="showPage('create')">Yeni Grup Oluştur</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-coins">
+                <div class="coin coin-1">&#9733;</div>
+                <div class="coin coin-2">&#9733;</div>
+                <div class="coin coin-3">&#9733;</div>
+                <div class="coin coin-4">&#9733;</div>
+                <div class="coin coin-5">&#9733;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="section how-it-works">
+        <h2 class="section-title">Nasıl Çalışır?</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">&#128101;</div>
+                <h3>Grup Oluştur</h3>
+                <p>Arkadaşlarınızı davet edin ve altın günü grubunuzu kurun.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-icon">&#128176;</div>
+                <h3>Aidat Belirle</h3>
+                <p>Her ay ne kadar altın veya para biriktirileceğini belirleyin.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">&#128197;</div>
+                <h3>Sıra Takibi</h3>
+                <p>Kimin sırası olduğunu takip edin, adil ve şeffaf.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <div class="step-icon">&#127881;</div>
+                <h3>Altınını Al</h3>
+                <p>Sıra size geldiğinde tüm birikimleri toplayın!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="section stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" data-target="groups">0</div>
+                <div class="stat-label">Aktif Grup</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="users">0</div>
+                <div class="stat-label">Mutlu Üye</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="turns">0</div>
+                <div class="stat-label">Tamamlanan Tur</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GROUPS PAGE -->
+<section id="page-groups" class="page">
+    <div class="page-header">
+        <h2>Aktif Gruplar</h2>
+        <p>Bir gruba katılın veya yeni bir grup oluşturun</p>
+    </div>
+    <div class="filter-bar">
+        <input type="text" id="searchGroups" class="input-field" placeholder="Grup ara..." oninput="filterGroups()">
+        <select id="filterCategory" class="input-field" onchange="filterGroups()">
+            <option value="">Tüm Kategoriler</option>
+            <option value="aile">Aile</option>
+            <option value="arkadas">Arkadaş</option>
+            <option value="is">İş Arkadaşları</option>
+            <option value="mahalle">Mahalle</option>
+        </select>
+    </div>
+    <div class="groups-grid" id="groupsGrid">
+        <!-- Dynamically filled -->
+    </div>
+</section>
+
+<!-- CREATE GROUP PAGE -->
+<section id="page-create" class="page">
+    <div class="page-header">
+        <h2>Yeni Grup Oluştur</h2>
+        <p>Altın gününüzü organize edin</p>
+    </div>
+    <div class="form-container">
+        <form id="createGroupForm" onsubmit="createGroup(event)">
+            <div class="form-group">
+                <label>Grup Adı</label>
+                <input type="text" class="input-field" id="groupName" placeholder="örn: Cuma Altın Günü" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select class="input-field" id="groupCategory" required>
+                        <option value="">Seçin...</option>
+                        <option value="aile">Aile</option>
+                        <option value="arkadas">Arkadaş</option>
+                        <option value="is">İş Arkadaşları</option>
+                        <option value="mahalle">Mahalle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Maksimum Üye</label>
+                    <input type="number" class="input-field" id="groupMax" min="3" max="20" value="8" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Aylık Aidat</label>
+                    <div class="input-with-suffix">
+                        <input type="number" class="input-field" id="groupAmount" min="1" placeholder="örn: 1" required>
+                        <span class="input-suffix">gram altın</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Toplantı Günü</label>
+                    <select class="input-field" id="groupDay" required>
+                        <option value="">Seçin...</option>
+                        <option value="pazartesi">Pazartesi</option>
+                        <option value="sali">Salı</option>
+                        <option value="carsamba">Çarşamba</option>
+                        <option value="persembe">Perşembe</option>
+                        <option value="cuma">Cuma</option>
+                        <option value="cumartesi">Cumartesi</option>
+                        <option value="pazar">Pazar</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Açıklama</label>
+                <textarea class="input-field" id="groupDesc" rows="3" placeholder="Grubunuz hakkında kısa bir açıklama yazın..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg btn-full">Grubu Oluştur</button>
+        </form>
+    </div>
+</section>
+
+<!-- GROUP DETAIL PAGE -->
+<section id="page-detail" class="page">
+    <div id="groupDetail">
+        <!-- Dynamically filled -->
+    </div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+        <h2>Hoş Geldiniz</h2>
+        <div class="modal-tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">Giriş Yap</button>
+            <button class="tab-btn" onclick="switchTab('register')">Kayıt Ol</button>
+        </div>
+        <form id="loginForm" class="tab-content active" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>E-posta</label>
+                <input type="email" class="input-field" id="loginEmail" placeholder="ornek@mail.com" required>
+            </div>
+            <div class="form-group">
+                <label>Şifre</label>
+                <input type="password" class="input-field" id="loginPass" placeholder="********" required>
+            </div>
+            <button type="submit" class="btn btn-gold btn-full">Giriş Yap</button>
+        </form>
+        <form id="registerForm" class="tab-content" onsubmit="handleRegister(event)">
+            <div class="form-group">
+                <label>Ad Soyad</label>
+                <input type="text" class="input-field" id="regName" placeholder="Ad Soyad" required>
+            </div>
+            <div class="form-group">
+                <label>E-posta</label>
+                <input type="email" class="input-field" id="regEmail" placeholder="ornek@mail.com" required>
+            </div>
+            <div class="form-group">
+                <label>Şifre</label>
+                <input type="password" class="input-field" id="regPass" placeholder="********" required>
+            </div>
+            <button type="submit" class="btn btn-gold btn-full">Kayıt Ol</button>
+        </form>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <span class="gold-icon">&#9733;</span> Altın Günü
+        </div>
+        <p>Birlikte biriktir, sırayla kazan.</p>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
